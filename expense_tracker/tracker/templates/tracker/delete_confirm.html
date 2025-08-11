@@ -1,0 +1,27 @@
+{% extends 'tracker/base.html' %} {% block content %}
+<div class="bg-white p-8 rounded-lg shadow-lg max-w-lg mx-auto">
+  <h1 class="text-2xl font-bold text-gray-800 mb-4">Confirm Deletion</h1>
+  <p class="text-gray-600 mb-6">
+    Are you sure you want to delete the expense:
+    <strong class="text-red-500">"{{ expense.description }}"</strong>?
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="flex justify-end space-x-4">
+      <a
+        href="{% url 'expense_list' %}"
+        class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg transition duration-300"
+      >
+        Cancel
+      </a>
+      <button
+        type="submit"
+        class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+      >
+        Confirm Delete
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
